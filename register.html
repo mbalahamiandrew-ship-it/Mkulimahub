@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create Account — MkulimaTech</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1e7d3c">
+<link rel="icon" href="icons/icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+
+<div class="auth-wrapper">
+  <div class="auth-visual">
+    <a href="index.html" class="brand">
+      <span class="brand-icon"><i class="fa-solid fa-seedling"></i></span>
+      MkulimaTech
+    </a>
+    <h2>Join Kenya's fastest-growing agri-marketplace</h2>
+    <p>Whether you're growing crops or sourcing them, MkulimaTech gives you the tools to trade smarter.</p>
+    <div class="auth-features">
+      <div><i class="fa-solid fa-check"></i> Free to join, no listing fees</div>
+      <div><i class="fa-solid fa-check"></i> Reach verified buyers &amp; farmers nationwide</div>
+      <div><i class="fa-solid fa-check"></i> AI assistant &amp; live market data included</div>
+    </div>
+  </div>
+
+  <div class="auth-form-side">
+    <div class="auth-form-box">
+      <a href="index.html" class="brand">
+        <span class="brand-icon"><i class="fa-solid fa-seedling"></i></span>
+        MkulimaTech
+      </a>
+      <h1>Create your account</h1>
+      <p>Start buying or selling in minutes</p>
+
+      <form id="registerForm" novalidate>
+        <div class="form-group">
+          <label>I am a...</label>
+          <div class="role-select">
+            <div class="role-option">
+              <input type="radio" name="role" id="roleFarmer" value="farmer" checked>
+              <label for="roleFarmer"><i class="fa-solid fa-tractor"></i> Farmer / Seller</label>
+            </div>
+            <div class="role-option">
+              <input type="radio" name="role" id="roleBuyer" value="buyer">
+              <label for="roleBuyer"><i class="fa-solid fa-basket-shopping"></i> Buyer</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="name">Full name</label>
+          <div class="input-icon-wrap">
+            <i class="fa-regular fa-user"></i>
+            <input type="text" id="name" class="form-control" placeholder="e.g. Jane Wambui" required>
+          </div>
+          <div class="form-error" id="nameError"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email address</label>
+          <div class="input-icon-wrap">
+            <i class="fa-regular fa-envelope"></i>
+            <input type="email" id="email" class="form-control" placeholder="you@example.com" required>
+          </div>
+          <div class="form-error" id="emailError"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="phone">Phone number (WhatsApp)</label>
+          <div class="input-icon-wrap">
+            <i class="fa-brands fa-whatsapp"></i>
+            <input type="tel" id="phone" class="form-control" placeholder="e.g. 254712345678" required>
+          </div>
+          <div class="form-hint">Buyers will use this to reach you directly on WhatsApp.</div>
+          <div class="form-error" id="phoneError"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="location">Location (County / Town)</label>
+          <div class="input-icon-wrap">
+            <i class="fa-solid fa-location-dot"></i>
+            <input type="text" id="location" class="form-control" placeholder="e.g. Nakuru, Kenya" required>
+          </div>
+          <div class="form-error" id="locationError"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <div class="input-icon-wrap">
+            <i class="fa-solid fa-lock"></i>
+            <input type="password" id="password" class="form-control" placeholder="At least 6 characters" required>
+            <i class="fa-regular fa-eye toggle-password" id="togglePw"></i>
+          </div>
+          <div class="password-strength" id="pwStrength"><div></div><div></div><div></div></div>
+          <div class="form-error" id="passwordError"></div>
+        </div>
+
+        <div class="form-group">
+          <label style="display:flex;align-items:flex-start;gap:8px;font-weight:500;font-size:0.85rem;">
+            <input type="checkbox" id="terms" style="margin-top:3px;">
+            I agree to the <a href="#" style="color:var(--color-primary);">Terms of Service</a> and <a href="#" style="color:var(--color-primary);">Privacy Policy</a>
+          </label>
+          <div class="form-error" id="termsError"></div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block btn-lg" id="registerBtn">
+          <span id="registerBtnText">Create Account</span>
+        </button>
+      </form>
+
+      <div class="divider-text">or continue with</div>
+      <button class="social-auth-btn" id="googleRegisterBtn">
+        <i class="fa-brands fa-google" style="color:#EA4335;"></i> Sign up with Google
+      </button>
+
+      <p class="auth-switch">Already have an account? <a href="login.html">Log in</a></p>
+    </div>
+  </div>
+</div>
+
+<div id="toast-container"></div>
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-storage-compat.js"></script>
+
+<script src="js/firebase-config.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/auth.js"></script>
+
+<script>
+  watchAuth((user) => { if (user) window.location.href = "dashboard.html"; });
+
+  document.getElementById("togglePw").addEventListener("click", () => {
+    const pw = document.getElementById("password");
+    const icon = document.getElementById("togglePw");
+    const isPw = pw.type === "password";
+    pw.type = isPw ? "text" : "password";
+    icon.classList.toggle("fa-eye", !isPw);
+    icon.classList.toggle("fa-eye-slash", isPw);
+  });
+
+  // Password strength meter
+  document.getElementById("password").addEventListener("input", (e) => {
+    const val = e.target.value;
+    const bars = document.querySelectorAll("#pwStrength div");
+    let score = 0;
+    if (val.length >= 6) score++;
+    if (val.length >= 10) score++;
+    if (/[0-9]/.test(val) && /[A-Za-z]/.test(val)) score++;
+    const colors = ["#e5e2db", "#d64545", "#e8a13d", "#1e7d3c"];
+    bars.forEach((bar, i) => bar.style.background = i < score ? colors[score] : "#e5e2db");
+  });
+
+  const form = document.getElementById("registerForm");
+  const registerBtn = document.getElementById("registerBtn");
+  const registerBtnText = document.getElementById("registerBtnText");
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const phone = document.getElementById("phone").value.trim();
+    const location = document.getElementById("location").value.trim();
+    const password = document.getElementById("password").value;
+    const terms = document.getElementById("terms").checked;
+    const role = document.querySelector('input[name="role"]:checked').value;
+
+    let valid = true;
+    valid &= validateField(document.getElementById("name"), document.getElementById("nameError"), name.length >= 2, "Please enter your full name.");
+    valid &= validateField(document.getElementById("email"), document.getElementById("emailError"), /\S+@\S+\.\S+/.test(email), "Please enter a valid email.");
+    valid &= validateField(document.getElementById("phone"), document.getElementById("phoneError"), /^[0-9+]{9,15}$/.test(phone), "Please enter a valid phone number.");
+    valid &= validateField(document.getElementById("location"), document.getElementById("locationError"), location.length >= 2, "Please enter your location.");
+    valid &= validateField(document.getElementById("password"), document.getElementById("passwordError"), password.length >= 6, "Password must be at least 6 characters.");
+    valid &= validateField(document.getElementById("terms"), document.getElementById("termsError"), terms, "You must agree to the terms to continue.");
+    if (!valid) return;
+
+    registerBtn.disabled = true;
+    registerBtnText.innerHTML = '<span class="spinner"></span>';
+
+    try {
+      await registerUser({ name, email, password, role, phone, location });
+      showToast("Account created! Welcome to MkulimaTech.", "success");
+      setTimeout(() => window.location.href = "dashboard.html", 900);
+    } catch (err) {
+      showToast(friendlyAuthError(err), "error");
+      registerBtn.disabled = false;
+      registerBtnText.textContent = "Create Account";
+    }
+  });
+
+  document.getElementById("googleRegisterBtn").addEventListener("click", async () => {
+    try {
+      const role = document.querySelector('input[name="role"]:checked').value;
+      const provider = new firebase.auth.GoogleAuthProvider();
+      const result = await auth.signInWithPopup(provider);
+      const uid = result.user.uid;
+      const existing = await db.collection("users").doc(uid).get();
+      if (!existing.exists) {
+        await db.collection("users").doc(uid).set({
+          uid, name: result.user.displayName || "New User", email: result.user.email,
+          role, phone: "", location: "", avatarUrl: result.user.photoURL || "",
+          bio: "", verified: false, rating: 0, reviewCount: 0,
+          createdAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
+      }
+      showToast("Account created with Google!", "success");
+      setTimeout(() => window.location.href = "dashboard.html", 700);
+    } catch (err) {
+      showToast(friendlyAuthError(err), "error");
+    }
+  });
+</script>
+</body>
+</html>

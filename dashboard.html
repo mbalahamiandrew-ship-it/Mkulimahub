@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard — MkulimaTech</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1e7d3c">
+<link rel="icon" href="icons/icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/dashboard.css">
+<link rel="stylesheet" href="css/marketplace.css">
+</head>
+<body>
+
+<div class="page-loader" id="pageLoader">
+  <div class="spinner spinner-dark"></div>
+  <p class="text-muted">Loading your dashboard…</p>
+</div>
+
+<header class="navbar">
+  <div class="container">
+    <div class="flex" style="align-items:center;gap:16px;">
+      <button class="nav-toggle" style="display:block;" id="sidebarToggle"><i class="fa-solid fa-bars"></i></button>
+      <a href="index.html" class="brand"><span class="brand-icon"><i class="fa-solid fa-seedling"></i></span> MkulimaTech</a>
+    </div>
+    <div class="nav-actions">
+      <a href="marketplace.html" class="btn btn-outline btn-sm hidden-mobile">Marketplace</a>
+      <a href="#" class="notif-btn" id="notifBtn"><i class="fa-regular fa-bell"></i><span class="notif-dot hidden"></span></a>
+      <div class="user-chip">
+        <span class="avatar" id="topAvatar"></span>
+        <span class="user-chip-name" id="topUserName">Account</span>
+        <i class="fa-solid fa-chevron-down" style="font-size:0.7rem;"></i>
+        <div class="dropdown-menu">
+          <a href="profile.html"><i class="fa-solid fa-user"></i> My Profile</a>
+          <div class="dropdown-divider"></div>
+          <button class="logout-btn"><i class="fa-solid fa-right-from-bracket"></i> Log Out</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="dash-layout">
+  <!-- SIDEBAR -->
+  <aside class="dash-sidebar" id="dashSidebar">
+    <div class="dash-profile-mini">
+      <span class="avatar" id="sideAvatar"></span>
+      <div>
+        <strong id="sideUserName">—</strong>
+        <span id="sideUserRole">—</span>
+      </div>
+    </div>
+    <nav class="dash-nav">
+      <a href="#overview" class="dash-tab-link active" data-tab="overview"><i class="fa-solid fa-gauge"></i> Overview</a>
+      <a href="#products" class="dash-tab-link farmer-only" data-tab="products"><i class="fa-solid fa-boxes-stacked"></i> My Products</a>
+      <a href="#upload" class="dash-tab-link farmer-only" data-tab="upload"><i class="fa-solid fa-circle-plus"></i> Add Product</a>
+      <a href="#orders" class="dash-tab-link" data-tab="orders"><i class="fa-solid fa-receipt"></i> Orders</a>
+      <a href="#favorites" class="dash-tab-link" data-tab="favorites"><i class="fa-solid fa-heart"></i> Favorites</a>
+      <a href="#notifications" class="dash-tab-link" data-tab="notifications"><i class="fa-solid fa-bell"></i> Notifications</a>
+
+      <div class="dash-nav-label">Tools</div>
+      <a href="#assistant" class="dash-tab-link" data-tab="assistant"><i class="fa-solid fa-robot"></i> AI Assistant</a>
+      <a href="#prices" class="dash-tab-link" data-tab="prices"><i class="fa-solid fa-chart-line"></i> Market Prices</a>
+      <a href="#weather" class="dash-tab-link" data-tab="weather"><i class="fa-solid fa-cloud-sun"></i> Weather</a>
+
+      <div class="dash-nav-label">Account</div>
+      <a href="profile.html"><i class="fa-solid fa-user"></i> Profile Settings</a>
+    </nav>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="dash-main">
+
+    <!-- OVERVIEW -->
+    <section class="dash-panel" id="panel-overview">
+      <div class="dash-header">
+        <div>
+          <h1 id="welcomeHeading">Welcome back!</h1>
+          <p>Here's what's happening with your account today.</p>
+        </div>
+        <a href="#upload" class="btn btn-primary farmer-only" data-tab-jump="upload"><i class="fa-solid fa-circle-plus"></i> List New Product</a>
+      </div>
+
+      <div class="stat-grid" id="statGrid"></div>
+
+      <div class="dash-grid-2">
+        <div>
+          <div class="card panel farmer-only">
+            <div class="panel-header"><h3>My Recent Listings</h3><a href="#products" class="btn-ghost btn-sm tab-jump" data-tab-jump="products">View all</a></div>
+            <div class="table-wrap"><table class="data-table" id="recentProductsTable"><tbody></tbody></table></div>
+          </div>
+          <div class="card panel">
+            <div class="panel-header"><h3>Today's Market Prices</h3><a href="#prices" class="btn-ghost btn-sm tab-jump" data-tab-jump="prices">View all</a></div>
+            <div class="table-wrap"><table class="data-table"><tbody id="dashMarketPricesBody"><tr><td colspan="5" class="text-center text-muted" style="padding:24px;">Loading…</td></tr></tbody></table></div>
+          </div>
+        </div>
+        <div>
+          <div class="weather-widget mb-4" id="weatherWidgetMini"></div>
+          <div class="card panel">
+            <div class="panel-header"><h3>Recent Notifications</h3></div>
+            <ul class="mini-list" id="miniNotifList"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MY PRODUCTS (Farmer) -->
+    <section class="dash-panel hidden" id="panel-products">
+      <div class="dash-header">
+        <div><h1>My Products</h1><p>Manage your active listings.</p></div>
+        <button class="btn btn-primary tab-jump" data-tab-jump="upload"><i class="fa-solid fa-circle-plus"></i> Add Product</button>
+      </div>
+      <div class="card panel">
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Product</th><th>Category</th><th>Price</th><th>Quantity</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody id="myProductsTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- UPLOAD PRODUCT -->
+    <section class="dash-panel hidden" id="panel-upload">
+      <div class="dash-header"><div><h1 id="uploadFormTitle">List a New Product</h1><p>Fill in the details below to publish your listing to the marketplace.</p></div></div>
+
+      <div class="card panel" style="max-width:720px;">
+        <form id="uploadForm">
+          <input type="hidden" id="editProductId">
+          <div class="form-group">
+            <label for="prodTitle">Product Title</label>
+            <input type="text" id="prodTitle" class="form-control" placeholder="e.g. Fresh Hass Avocados" required>
+          </div>
+
+          <div class="form-group">
+            <label for="prodCategory">Category</label>
+            <select id="prodCategory" class="form-control" required></select>
+          </div>
+
+          <div class="flex gap-4">
+            <div class="form-group w-full">
+              <label for="prodPrice">Price (KSh)</label>
+              <input type="number" id="prodPrice" class="form-control" placeholder="e.g. 3500" min="0" required>
+            </div>
+            <div class="form-group w-full">
+              <label for="prodUnit">Unit</label>
+              <input type="text" id="prodUnit" class="form-control" placeholder="e.g. 90kg bag, crate, kg" required>
+            </div>
+          </div>
+
+          <div class="flex gap-4">
+            <div class="form-group w-full">
+              <label for="prodQuantity">Quantity Available</label>
+              <input type="number" id="prodQuantity" class="form-control" placeholder="e.g. 20" min="1" required>
+            </div>
+            <div class="form-group w-full">
+              <label for="prodLocation">Location</label>
+              <input type="text" id="prodLocation" class="form-control" placeholder="e.g. Nakuru, Kenya" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="prodDescription">Description</label>
+            <textarea id="prodDescription" class="form-control" placeholder="Describe quality, harvest date, delivery options, etc." required></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="prodImages">Product Photos</label>
+            <input type="file" id="prodImages" class="form-control" accept="image/*" multiple>
+            <div class="form-hint">Upload up to 5 clear photos. First photo will be the cover image.</div>
+            <div id="imagePreviewRow" class="flex gap-2 mt-4" style="flex-wrap:wrap;"></div>
+          </div>
+
+          <div id="uploadProgressWrap" class="hidden mb-4">
+            <div class="form-hint" id="uploadProgressText">Uploading images…</div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg" id="submitProductBtn">
+            <span id="submitProductBtnText">Publish Listing</span>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ORDERS -->
+    <section class="dash-panel hidden" id="panel-orders">
+      <div class="dash-header"><div><h1>Orders</h1><p>Track your recent transactions.</p></div></div>
+      <div class="card panel">
+        <div class="empty-state">
+          <i class="fa-solid fa-receipt"></i>
+          <p>No orders yet. Orders are created when a buyer confirms a purchase via WhatsApp checkout — connect that workflow to Firestore's <code>orders</code> collection.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAVORITES -->
+    <section class="dash-panel hidden" id="panel-favorites">
+      <div class="dash-header"><div><h1>My Favorites</h1><p>Products you've saved for later.</p></div></div>
+      <div class="product-grid" id="favoritesGrid"></div>
+    </section>
+
+    <!-- NOTIFICATIONS -->
+    <section class="dash-panel hidden" id="panel-notifications">
+      <div class="dash-header">
+        <div><h1>Notifications</h1><p>Stay up to date with your account activity.</p></div>
+        <button class="btn btn-outline btn-sm" id="markAllReadBtn">Mark all as read</button>
+      </div>
+      <div class="card panel">
+        <ul class="mini-list" id="fullNotifList"></ul>
+      </div>
+    </section>
+
+    <!-- AI ASSISTANT -->
+    <section class="dash-panel hidden" id="panel-assistant">
+      <div class="dash-header"><div><h1>AI Farming Assistant</h1><p>Ask about crop care, pest control, soil health, and best practices.</p></div></div>
+      <div class="card panel" style="max-width:760px;">
+        <div id="chatWindow" style="height:420px;overflow-y:auto;padding:8px;display:flex;flex-direction:column;gap:12px;"></div>
+        <form id="chatForm" class="flex gap-2 mt-4">
+          <input type="text" id="chatInput" class="form-control" placeholder="e.g. How do I control aphids on my tomatoes?" autocomplete="off">
+          <button type="submit" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i></button>
+        </form>
+        <div class="flex gap-2 mt-4" style="flex-wrap:wrap;">
+          <button class="filter-tag suggestion-chip">Best time to plant maize?</button>
+          <button class="filter-tag suggestion-chip">How to control tomato blight?</button>
+          <button class="filter-tag suggestion-chip">Improve soil fertility naturally</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- MARKET PRICES FULL -->
+    <section class="dash-panel hidden" id="panel-prices">
+      <div class="dash-header"><div><h1>Market Prices</h1><p>Live indicative prices across major Kenyan markets.</p></div></div>
+      <div class="card panel">
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Crop</th><th>Market</th><th>Price</th><th>Trend</th><th>Updated</th></tr></thead>
+            <tbody id="marketPricesBody"><tr><td colspan="5" class="text-center text-muted" style="padding:24px;">Loading…</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- WEATHER FULL -->
+    <section class="dash-panel hidden" id="panel-weather">
+      <div class="dash-header"><div><h1>Weather Forecast</h1><p>Plan your farming activities around the forecast.</p></div></div>
+      <div class="weather-widget" id="weatherWidgetFull" style="max-width:520px;"></div>
+    </section>
+
+  </main>
+</div>
+
+<div id="toast-container"></div>
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-storage-compat.js"></script>
+
+<script src="js/firebase-config.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/products.js"></script>
+<script src="js/components.js"></script>
+<script src="js/market-prices.js"></script>
+<script src="js/weather.js"></script>
+<script src="js/ai-assistant.js"></script>
+<script src="js/app.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

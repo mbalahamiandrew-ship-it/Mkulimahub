@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Log In — MkulimaTech</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1e7d3c">
+<link rel="icon" href="icons/icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+
+<div class="auth-wrapper">
+  <div class="auth-visual">
+    <a href="index.html" class="brand">
+      <span class="brand-icon"><i class="fa-solid fa-seedling"></i></span>
+      MkulimaTech
+    </a>
+    <h2>Welcome back to your farm-to-market hub</h2>
+    <p>Log in to manage your listings, track orders, chat with buyers, and access real-time market insights.</p>
+    <div class="auth-features">
+      <div><i class="fa-solid fa-check"></i> Manage products &amp; orders in one place</div>
+      <div><i class="fa-solid fa-check"></i> Real-time market prices &amp; weather</div>
+      <div><i class="fa-solid fa-check"></i> Direct WhatsApp contact with traders</div>
+    </div>
+  </div>
+
+  <div class="auth-form-side">
+    <div class="auth-form-box">
+      <a href="index.html" class="brand">
+        <span class="brand-icon"><i class="fa-solid fa-seedling"></i></span>
+        MkulimaTech
+      </a>
+      <h1>Log in to your account</h1>
+      <p>Enter your details to continue</p>
+
+      <form id="loginForm" novalidate>
+        <div class="form-group">
+          <label for="email">Email address</label>
+          <div class="input-icon-wrap">
+            <i class="fa-regular fa-envelope"></i>
+            <input type="email" id="email" class="form-control" placeholder="you@example.com" required>
+          </div>
+          <div class="form-error" id="emailError"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <div class="input-icon-wrap">
+            <i class="fa-solid fa-lock"></i>
+            <input type="password" id="password" class="form-control" placeholder="Enter your password" required>
+            <i class="fa-regular fa-eye toggle-password" id="togglePw"></i>
+          </div>
+          <div class="form-error" id="passwordError"></div>
+        </div>
+
+        <div class="remember-row">
+          <label><input type="checkbox" id="remember"> Remember me</label>
+          <a href="#" id="forgotPasswordLink">Forgot password?</a>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block btn-lg" id="loginBtn">
+          <span id="loginBtnText">Log In</span>
+        </button>
+      </form>
+
+      <div class="divider-text">or continue with</div>
+      <button class="social-auth-btn" id="googleLoginBtn">
+        <i class="fa-brands fa-google" style="color:#EA4335;"></i> Continue with Google
+      </button>
+
+      <p class="auth-switch">Don't have an account? <a href="register.html">Sign up for free</a></p>
+    </div>
+  </div>
+</div>
+
+<div id="toast-container"></div>
+
+<!-- Forgot Password Modal -->
+<div class="modal-overlay" id="forgotModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>Reset your password</h3>
+      <i class="fa-solid fa-xmark modal-close" id="closeForgotModal"></i>
+    </div>
+    <div class="modal-body">
+      <p class="text-muted mb-4">Enter your email address and we'll send you a link to reset your password.</p>
+      <div class="form-group">
+        <label for="resetEmail">Email address</label>
+        <input type="email" id="resetEmail" class="form-control" placeholder="you@example.com">
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" id="cancelResetBtn">Cancel</button>
+      <button class="btn btn-primary" id="sendResetBtn">Send Reset Link</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-storage-compat.js"></script>
+
+<script src="js/firebase-config.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/auth.js"></script>
+
+<script>
+  // Redirect already-logged-in users straight to their dashboard
+  watchAuth((user) => { if (user) window.location.href = "dashboard.html"; });
+
+  const loginForm = document.getElementById("loginForm");
+  const loginBtn = document.getElementById("loginBtn");
+  const loginBtnText = document.getElementById("loginBtnText");
+
+  document.getElementById("togglePw").addEventListener("click", () => {
+    const pw = document.getElementById("password");
+    const icon = document.getElementById("togglePw");
+    const isPw = pw.type === "password";
+    pw.type = isPw ? "text" : "password";
+    icon.classList.toggle("fa-eye", !isPw);
+    icon.classList.toggle("fa-eye-slash", isPw);
+  });
+
+  loginForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+
+    const emailValid = validateField(document.getElementById("email"), document.getElementById("emailError"), /\S+@\S+\.\S+/.test(email), "Please enter a valid email.");
+    const pwValid = validateField(document.getElementById("password"), document.getElementById("passwordError"), password.length > 0, "Please enter your password.");
+    if (!emailValid || !pwValid) return;
+
+    loginBtn.disabled = true;
+    loginBtnText.innerHTML = '<span class="spinner"></span>';
+
+    try {
+      await loginUser(email, password);
+      showToast("Welcome back! Redirecting to your dashboard…", "success");
+      setTimeout(() => window.location.href = "dashboard.html", 800);
+    } catch (err) {
+      showToast(friendlyAuthError(err), "error");
+      loginBtn.disabled = false;
+      loginBtnText.textContent = "Log In";
+    }
+  });
+
+  // Google sign-in
+  document.getElementById("googleLoginBtn").addEventListener("click", async () => {
+    try {
+      const provider = new firebase.auth.GoogleAuthProvider();
+      const result = await auth.signInWithPopup(provider);
+      const uid = result.user.uid;
+      const existing = await db.collection("users").doc(uid).get();
+      if (!existing.exists) {
+        await db.collection("users").doc(uid).set({
+          uid, name: result.user.displayName || "New User", email: result.user.email,
+          role: "buyer", phone: "", location: "", avatarUrl: result.user.photoURL || "",
+          bio: "", verified: false, rating: 0, reviewCount: 0,
+          createdAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
+      }
+      showToast("Signed in with Google!", "success");
+      setTimeout(() => window.location.href = "dashboard.html", 700);
+    } catch (err) {
+      showToast(friendlyAuthError(err), "error");
+    }
+  });
+
+  // Forgot password modal
+  const forgotModal = document.getElementById("forgotModal");
+  document.getElementById("forgotPasswordLink").addEventListener("click", (e) => {
+    e.preventDefault();
+    forgotModal.classList.add("open");
+  });
+  document.getElementById("closeForgotModal").addEventListener("click", () => forgotModal.classList.remove("open"));
+  document.getElementById("cancelResetBtn").addEventListener("click", () => forgotModal.classList.remove("open"));
+  document.getElementById("sendResetBtn").addEventListener("click", async () => {
+    const email = document.getElementById("resetEmail").value.trim();
+    if (!/\S+@\S+\.\S+/.test(email)) { showToast("Please enter a valid email.", "error"); return; }
+    try {
+      await resetPassword(email);
+      showToast("Password reset link sent! Check your inbox.", "success");
+      forgotModal.classList.remove("open");
+    } catch (err) {
+      showToast(friendlyAuthError(err), "error");
+    }
+  });
+</script>
+</body>
+</html>

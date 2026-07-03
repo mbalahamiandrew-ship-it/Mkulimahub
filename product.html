@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title id="pageTitle">Product Details — MkulimaTech</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1e7d3c">
+<link rel="icon" href="icons/icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/marketplace.css">
+</head>
+<body>
+
+<header class="navbar">
+  <div class="container">
+    <a href="index.html" class="brand"><span class="brand-icon"><i class="fa-solid fa-seedling"></i></span> MkulimaTech</a>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="marketplace.html" class="active">Marketplace</a>
+      <a href="index.html#categories">Categories</a>
+      <a href="index.html#market-prices">Market Prices</a>
+    </nav>
+    <div class="nav-actions">
+      <div id="nav-guest" class="flex gap-3">
+        <a href="login.html" class="btn btn-ghost btn-sm">Log In</a>
+        <a href="register.html" class="btn btn-primary btn-sm">Get Started</a>
+      </div>
+      <div id="nav-user" class="flex gap-3 hidden" style="align-items:center;">
+        <a href="dashboard.html" class="notif-btn"><i class="fa-regular fa-bell"></i><span class="notif-dot hidden"></span></a>
+        <div class="user-chip">
+          <span class="avatar"></span>
+          <span class="user-chip-name">Account</span>
+          <i class="fa-solid fa-chevron-down" style="font-size:0.7rem;"></i>
+          <div class="dropdown-menu">
+            <a href="dashboard.html" class="dash-link"><i class="fa-solid fa-gauge"></i> Dashboard</a>
+            <a href="profile.html"><i class="fa-solid fa-user"></i> My Profile</a>
+            <a href="dashboard.html#favorites"><i class="fa-solid fa-heart"></i> Favorites</a>
+            <div class="dropdown-divider"></div>
+            <button class="logout-btn"><i class="fa-solid fa-right-from-bracket"></i> Log Out</button>
+          </div>
+        </div>
+      </div>
+      <button class="nav-toggle" onclick="document.getElementById('navLinks').classList.toggle('open')"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </div>
+</header>
+
+<div class="container" id="productContainer">
+  <div class="flex-center" style="padding:80px 0;"><div class="spinner spinner-dark"></div></div>
+</div>
+
+<template id="productTemplate">
+  <div class="product-detail-grid">
+    <div>
+      <div class="gallery-main"><img id="mainImage" src="" alt=""></div>
+      <div class="gallery-thumbs" id="galleryThumbs"></div>
+    </div>
+    <div>
+      <span class="pd-category" id="pdCategory"></span>
+      <h1 class="pd-title" id="pdTitle"></h1>
+      <div class="pd-rating">
+        <span class="rating-stars" id="pdStars"></span>
+        <span class="text-muted" id="pdReviewCount"></span>
+      </div>
+      <div class="pd-price" id="pdPrice"></div>
+
+      <div class="pd-quantity-row">
+        <div class="qty-stepper">
+          <button id="qtyMinus">−</button>
+          <input type="number" id="qtyInput" value="1" min="1">
+          <button id="qtyPlus">+</button>
+        </div>
+        <span class="text-muted" id="pdAvailable"></span>
+      </div>
+
+      <div class="pd-actions">
+        <button class="btn btn-accent btn-lg whatsapp-btn" id="whatsappBtn"><i class="fa-brands fa-whatsapp"></i> Contact on WhatsApp</button>
+        <button class="btn-icon btn-outline" id="pdFavBtn" title="Save to favorites"><i class="fa-regular fa-heart"></i></button>
+      </div>
+
+      <div class="card pd-seller-card">
+        <span class="avatar" id="sellerAvatar"></span>
+        <div>
+          <strong id="sellerName"></strong>
+          <span id="sellerLocation"></span>
+        </div>
+        <div class="pd-seller-actions">
+          <a href="#" class="btn btn-outline btn-sm" id="viewSellerBtn">View Profile</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pd-tabs-section">
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="desc">Description</button>
+      <button class="tab-btn" data-tab="specs">Specifications</button>
+      <button class="tab-btn" data-tab="reviews">Reviews</button>
+    </div>
+
+    <div id="tab-desc" class="tab-panel">
+      <p id="pdDescription" style="max-width:720px;color:var(--color-text-muted);line-height:1.7;"></p>
+    </div>
+
+    <div id="tab-specs" class="tab-panel hidden">
+      <table class="spec-table" style="max-width:520px;">
+        <tr><td>Category</td><td id="specCategory"></td></tr>
+        <tr><td>Unit</td><td id="specUnit"></td></tr>
+        <tr><td>Available Quantity</td><td id="specQuantity"></td></tr>
+        <tr><td>Location</td><td id="specLocation"></td></tr>
+        <tr><td>Listed</td><td id="specDate"></td></tr>
+      </table>
+    </div>
+
+    <div id="tab-reviews" class="tab-panel hidden">
+      <div class="card rating-summary">
+        <div class="rating-big">
+          <strong id="ratingBigNum">0.0</strong>
+          <div class="rating-stars" id="ratingBigStars"></div>
+          <span class="text-muted" id="ratingBigCount">0 reviews</span>
+        </div>
+        <div class="rating-bars" id="ratingBars"></div>
+      </div>
+
+      <div class="card panel" id="addReviewCard">
+        <h3 class="mb-4">Write a review</h3>
+        <div class="star-input" id="starInput">
+          <i class="fa-solid fa-star" data-val="1"></i>
+          <i class="fa-solid fa-star" data-val="2"></i>
+          <i class="fa-solid fa-star" data-val="3"></i>
+          <i class="fa-solid fa-star" data-val="4"></i>
+          <i class="fa-solid fa-star" data-val="5"></i>
+        </div>
+        <div class="form-group mt-4">
+          <textarea class="form-control" id="reviewComment" placeholder="Share your experience with this product..."></textarea>
+        </div>
+        <button class="btn btn-primary" id="submitReviewBtn">Submit Review</button>
+      </div>
+
+      <div id="reviewsList"></div>
+    </div>
+  </div>
+
+  <div class="mt-6">
+    <h3 class="mb-4">You might also like</h3>
+    <div class="related-grid" id="relatedGrid"></div>
+  </div>
+</template>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <span>© <span class="current-year"></span> MkulimaTech. All rights reserved.</span>
+    </div>
+  </div>
+</footer>
+
+<div id="toast-container"></div>
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-storage-compat.js"></script>
+
+<script src="js/firebase-config.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/products.js"></script>
+<script src="js/components.js"></script>
+<script src="js/app.js"></script>
+<script src="js/product-detail.js"></script>
+</body>
+</html>

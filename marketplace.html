@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marketplace — MkulimaTech</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1e7d3c">
+<link rel="icon" href="icons/icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/marketplace.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+  <div class="container">
+    <a href="index.html" class="brand">
+      <span class="brand-icon"><i class="fa-solid fa-seedling"></i></span> MkulimaTech
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="marketplace.html" class="active">Marketplace</a>
+      <a href="index.html#categories">Categories</a>
+      <a href="index.html#market-prices">Market Prices</a>
+    </nav>
+    <div class="nav-actions">
+      <div id="nav-guest" class="flex gap-3">
+        <a href="login.html" class="btn btn-ghost btn-sm">Log In</a>
+        <a href="register.html" class="btn btn-primary btn-sm">Get Started</a>
+      </div>
+      <div id="nav-user" class="flex gap-3 hidden" style="align-items:center;">
+        <a href="dashboard.html" class="notif-btn"><i class="fa-regular fa-bell"></i><span class="notif-dot hidden"></span></a>
+        <div class="user-chip">
+          <span class="avatar"></span>
+          <span class="user-chip-name">Account</span>
+          <i class="fa-solid fa-chevron-down" style="font-size:0.7rem;"></i>
+          <div class="dropdown-menu">
+            <a href="dashboard.html" class="dash-link"><i class="fa-solid fa-gauge"></i> Dashboard</a>
+            <a href="profile.html"><i class="fa-solid fa-user"></i> My Profile</a>
+            <a href="dashboard.html#favorites"><i class="fa-solid fa-heart"></i> Favorites</a>
+            <div class="dropdown-divider"></div>
+            <button class="logout-btn"><i class="fa-solid fa-right-from-bracket"></i> Log Out</button>
+          </div>
+        </div>
+      </div>
+      <button class="nav-toggle" onclick="document.getElementById('navLinks').classList.toggle('open')"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </div>
+</header>
+
+<!-- SEARCH HEADER -->
+<div class="market-header">
+  <div class="container">
+    <h1 style="margin-bottom:16px;">Browse the Marketplace</h1>
+    <div class="search-bar-wrap">
+      <div class="input-icon-wrap">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="searchInput" class="form-control" placeholder="Search for maize, tomatoes, tractors...">
+      </div>
+      <button class="btn btn-primary" id="searchBtn"><i class="fa-solid fa-magnifying-glass"></i> Search</button>
+    </div>
+  </div>
+</div>
+
+<div class="container market-layout">
+  <!-- FILTERS -->
+  <aside class="card filter-panel panel">
+    <div class="panel-header">
+      <h3>Filters</h3>
+      <button class="btn-ghost btn-sm" id="clearFiltersBtn">Clear all</button>
+    </div>
+
+    <div class="filter-group">
+      <h4>Category</h4>
+      <div id="categoryFilters"></div>
+    </div>
+
+    <div class="filter-group">
+      <h4>Price Range (KSh)</h4>
+      <div class="price-range-inputs">
+        <input type="number" id="minPrice" class="form-control" placeholder="Min">
+        <span>—</span>
+        <input type="number" id="maxPrice" class="form-control" placeholder="Max">
+      </div>
+    </div>
+
+    <div class="filter-group">
+      <h4>Location</h4>
+      <input type="text" id="locationFilter" class="form-control" placeholder="e.g. Nakuru">
+    </div>
+
+    <button class="btn btn-primary btn-block" id="applyFiltersBtn">Apply Filters</button>
+  </aside>
+
+  <!-- RESULTS -->
+  <main>
+    <div class="market-toolbar">
+      <span class="text-muted" id="resultsCount">Loading products…</span>
+      <select id="sortSelect">
+        <option value="newest">Newest First</option>
+        <option value="price_asc">Price: Low to High</option>
+        <option value="price_desc">Price: High to Low</option>
+        <option value="rating">Highest Rated</option>
+      </select>
+    </div>
+
+    <div class="product-grid" id="productGrid">
+      <div class="empty-state" style="grid-column:1/-1;"><div class="spinner spinner-dark" style="margin:0 auto;"></div></div>
+    </div>
+  </main>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <span>© <span class="current-year"></span> MkulimaTech. All rights reserved.</span>
+      <span>Made with 🌱 for Kenyan farmers</span>
+    </div>
+  </div>
+</footer>
+
+<div id="toast-container"></div>
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-storage-compat.js"></script>
+
+<script src="js/firebase-config.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/products.js"></script>
+<script src="js/components.js"></script>
+<script src="js/app.js"></script>
+
+<script>
+  const grid = document.getElementById("productGrid");
+  const resultsCount = document.getElementById("resultsCount");
+  let currentFilters = { sortBy: "newest" };
+
+  function renderCategoryFilters() {
+    const wrap = document.getElementById("categoryFilters");
+    wrap.innerHTML = CATEGORIES.map(c => `
+      <label class="filter-check">
+        <input type="checkbox" name="cat" value="${c.id}"> ${c.label}
+      </label>
+    `).join("");
+  }
+
+  async function loadProducts() {
+    grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><div class="spinner spinner-dark" style="margin:0 auto;"></div></div>`;
+    try {
+      const products = await queryProducts(currentFilters);
+      resultsCount.textContent = `${products.length} product${products.length !== 1 ? "s" : ""} found`;
+      await renderProductGrid(grid, products, "No products match your search. Try adjusting your filters.");
+    } catch (err) {
+      console.error(err);
+      resultsCount.textContent = "";
+      grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><i class="fa-solid fa-triangle-exclamation"></i><p>Couldn't load products. Make sure Firebase is configured (see js/firebase-config.js).</p></div>`;
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    renderCategoryFilters();
+
+    // Pre-select category from URL (?category=vegetables)
+    const catParam = getQueryParam("category");
+    if (catParam) {
+      const box = document.querySelector(`input[name="cat"][value="${catParam}"]`);
+      if (box) box.checked = true;
+      currentFilters.category = catParam;
+    }
+    const searchParam = getQueryParam("q");
+    if (searchParam) document.getElementById("searchInput").value = searchParam;
+
+    loadProducts();
+  });
+
+  document.getElementById("searchBtn").addEventListener("click", () => {
+    currentFilters.search = document.getElementById("searchInput").value.trim();
+    loadProducts();
+  });
+  document.getElementById("searchInput").addEventListener("keyup", debounce((e) => {
+    currentFilters.search = e.target.value.trim();
+    loadProducts();
+  }, 500));
+
+  document.getElementById("applyFiltersBtn").addEventListener("click", () => {
+    const checkedCats = [...document.querySelectorAll('input[name="cat"]:checked')].map(c => c.value);
+    currentFilters.category = checkedCats.length === 1 ? checkedCats[0] : undefined;
+    currentFilters.minPrice = document.getElementById("minPrice").value || undefined;
+    currentFilters.maxPrice = document.getElementById("maxPrice").value || undefined;
+    currentFilters.location = document.getElementById("locationFilter").value.trim() || undefined;
+    loadProducts();
+  });
+
+  document.getElementById("clearFiltersBtn").addEventListener("click", () => {
+    document.querySelectorAll('input[name="cat"]').forEach(c => c.checked = false);
+    document.getElementById("minPrice").value = "";
+    document.getElementById("maxPrice").value = "";
+    document.getElementById("locationFilter").value = "";
+    document.getElementById("searchInput").value = "";
+    currentFilters = { sortBy: currentFilters.sortBy };
+    loadProducts();
+  });
+
+  document.getElementById("sortSelect").addEventListener("change", (e) => {
+    currentFilters.sortBy = e.target.value;
+    loadProducts();
+  });
+</script>
+</body>
+</html>

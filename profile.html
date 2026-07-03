@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Profile — MkulimaTech</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1e7d3c">
+<link rel="icon" href="icons/icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/marketplace.css">
+<link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+
+<header class="navbar">
+  <div class="container">
+    <a href="index.html" class="brand"><span class="brand-icon"><i class="fa-solid fa-seedling"></i></span> MkulimaTech</a>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="marketplace.html">Marketplace</a>
+      <a href="index.html#categories">Categories</a>
+      <a href="index.html#market-prices">Market Prices</a>
+    </nav>
+    <div class="nav-actions">
+      <div id="nav-guest" class="flex gap-3">
+        <a href="login.html" class="btn btn-ghost btn-sm">Log In</a>
+        <a href="register.html" class="btn btn-primary btn-sm">Get Started</a>
+      </div>
+      <div id="nav-user" class="flex gap-3 hidden" style="align-items:center;">
+        <a href="dashboard.html" class="notif-btn"><i class="fa-regular fa-bell"></i><span class="notif-dot hidden"></span></a>
+        <div class="user-chip">
+          <span class="avatar"></span>
+          <span class="user-chip-name">Account</span>
+          <i class="fa-solid fa-chevron-down" style="font-size:0.7rem;"></i>
+          <div class="dropdown-menu">
+            <a href="dashboard.html" class="dash-link"><i class="fa-solid fa-gauge"></i> Dashboard</a>
+            <a href="profile.html"><i class="fa-solid fa-user"></i> My Profile</a>
+            <a href="dashboard.html#favorites"><i class="fa-solid fa-heart"></i> Favorites</a>
+            <div class="dropdown-divider"></div>
+            <button class="logout-btn"><i class="fa-solid fa-right-from-bracket"></i> Log Out</button>
+          </div>
+        </div>
+      </div>
+      <button class="nav-toggle" onclick="document.getElementById('navLinks').classList.toggle('open')"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </div>
+</header>
+
+<div class="profile-header">
+  <div class="container profile-header-inner">
+    <div class="profile-avatar-lg" id="profileAvatar">—</div>
+    <div class="profile-header-info">
+      <h1 id="profileName">Loading…</h1>
+      <div class="meta-row">
+        <span id="profileRoleBadge"></span>
+        <span><i class="fa-solid fa-location-dot"></i> <span id="profileLocation">—</span></span>
+        <span><i class="fa-solid fa-star" style="color:var(--color-accent);"></i> <span id="profileRating">0.0</span> (<span id="profileReviewCount">0</span> reviews)</span>
+        <span><i class="fa-regular fa-calendar"></i> Joined <span id="profileJoinDate">—</span></span>
+      </div>
+      <p id="profileBio" class="mt-4" style="max-width:520px;"></p>
+    </div>
+    <div id="ownProfileActions" class="hidden" style="margin-left:auto;">
+      <button class="btn btn-primary" id="editProfileBtn"><i class="fa-solid fa-pen"></i> Edit Profile</button>
+    </div>
+  </div>
+</div>
+
+<div class="container mt-6">
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="listings">Listings</button>
+    <button class="tab-btn" data-tab="reviews">Reviews</button>
+  </div>
+
+  <div id="tab-listings" class="tab-panel">
+    <div class="product-grid" id="profileProductsGrid">
+      <div class="flex-center" style="grid-column:1/-1;padding:40px;"><div class="spinner spinner-dark"></div></div>
+    </div>
+  </div>
+
+  <div id="tab-reviews" class="tab-panel hidden">
+    <div class="card panel" id="profileReviewsList">
+      <div class="empty-state"><i class="fa-regular fa-comment"></i><p>No reviews yet.</p></div>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <span>© <span class="current-year"></span> MkulimaTech. All rights reserved.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Edit Profile Modal -->
+<div class="modal-overlay" id="editProfileModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>Edit Profile</h3>
+      <i class="fa-solid fa-xmark modal-close" id="closeEditModal"></i>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label for="editName">Full Name</label>
+        <input type="text" id="editName" class="form-control">
+      </div>
+      <div class="form-group">
+        <label for="editPhone">Phone (WhatsApp)</label>
+        <input type="tel" id="editPhone" class="form-control">
+      </div>
+      <div class="form-group">
+        <label for="editLocation">Location</label>
+        <input type="text" id="editLocation" class="form-control">
+      </div>
+      <div class="form-group">
+        <label for="editBio">Bio</label>
+        <textarea id="editBio" class="form-control" placeholder="Tell buyers or sellers a bit about yourself..."></textarea>
+      </div>
+      <div class="form-group">
+        <label for="editAvatarFile">Profile Photo</label>
+        <input type="file" id="editAvatarFile" class="form-control" accept="image/*">
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" id="cancelEditBtn">Cancel</button>
+      <button class="btn btn-primary" id="saveProfileBtn">Save Changes</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast-container"></div>
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-storage-compat.js"></script>
+
+<script src="js/firebase-config.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/products.js"></script>
+<script src="js/components.js"></script>
+<script src="js/app.js"></script>
+<script src="js/profile.js"></script>
+</body>
+</html>

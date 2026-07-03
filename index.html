@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MkulimaTech — Kenya's Agriculture Marketplace</title>
+<meta name="description" content="MkulimaTech connects farmers directly with buyers. Buy and sell produce, livestock, equipment and more — with real-time market prices, weather updates and an AI farming assistant.">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1e7d3c">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/landing.css">
+</head>
+<body>
+
+<!-- ===================== NAVBAR ===================== -->
+<header class="navbar">
+  <div class="container">
+    <a href="index.html" class="brand">
+      <span class="brand-icon"><i class="fa-solid fa-seedling"></i></span>
+      MkulimaTech
+    </a>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html" class="active">Home</a>
+      <a href="marketplace.html">Marketplace</a>
+      <a href="index.html#categories">Categories</a>
+      <a href="index.html#market-prices">Market Prices</a>
+      <a href="index.html#about">About</a>
+    </nav>
+
+    <div class="nav-actions">
+      <div id="nav-guest" class="flex gap-3">
+        <a href="login.html" class="btn btn-ghost btn-sm">Log In</a>
+        <a href="register.html" class="btn btn-primary btn-sm">Get Started</a>
+      </div>
+
+      <div id="nav-user" class="flex gap-3 hidden" style="align-items:center;">
+        <a href="dashboard.html" class="notif-btn" title="Notifications">
+          <i class="fa-regular fa-bell"></i>
+          <span class="notif-dot hidden"></span>
+        </a>
+        <div class="user-chip">
+          <span class="avatar"></span>
+          <span class="user-chip-name">Account</span>
+          <i class="fa-solid fa-chevron-down" style="font-size:0.7rem;"></i>
+          <div class="dropdown-menu">
+            <a href="dashboard.html" class="dash-link"><i class="fa-solid fa-gauge"></i> Dashboard</a>
+            <a href="profile.html"><i class="fa-solid fa-user"></i> My Profile</a>
+            <a href="dashboard.html#favorites"><i class="fa-solid fa-heart"></i> Favorites</a>
+            <div class="dropdown-divider"></div>
+            <button class="logout-btn"><i class="fa-solid fa-right-from-bracket"></i> Log Out</button>
+          </div>
+        </div>
+      </div>
+
+      <button class="nav-toggle" onclick="document.getElementById('navLinks').classList.toggle('open')">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ===================== HERO ===================== -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-copy">
+      <div class="hero-badge"><i class="fa-solid fa-circle-check" style="color:var(--color-primary)"></i> Trusted by 12,000+ farmers &amp; buyers</div>
+      <h1>Fresh from the <span>farm</span>, straight to <span>you</span></h1>
+      <p>MkulimaTech connects farmers directly with buyers — no middlemen. List your harvest, discover fresh produce, track market prices, and get AI-powered farming advice, all in one place.</p>
+      <div class="hero-actions">
+        <a href="register.html" class="btn btn-primary btn-lg"><i class="fa-solid fa-user-plus"></i> Join for Free</a>
+        <a href="marketplace.html" class="btn btn-outline btn-lg"><i class="fa-solid fa-store"></i> Browse Marketplace</a>
+      </div>
+      <div class="hero-stats">
+        <div><strong>12,400+</strong><span>Active Farmers</span></div>
+        <div><strong>38,000+</strong><span>Products Listed</span></div>
+        <div><strong>47</strong><span>Counties Reached</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <img src="images/hero-farm.jpg" alt="Farmer harvesting fresh produce in a green field">
+      <div class="floating-card fc-1"><i class="fa-solid fa-truck-fast"></i> Fast local delivery</div>
+      <div class="floating-card fc-2"><i class="fa-solid fa-shield-halved"></i> Verified sellers</div>
+    </div>
+  </div>
+</section>
+
+<div class="trust-bar">
+  <div class="container">
+    <span>Featured In</span>
+    <span>Kenya Agri Review</span>
+    <span>AgriTech Weekly</span>
+    <span>FarmForward Africa</span>
+    <span>The Nation Business</span>
+  </div>
+</div>
+
+<!-- ===================== FEATURES ===================== -->
+<section class="section" id="about">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">Why MkulimaTech</span>
+      <h2>Everything you need to farm and trade smarter</h2>
+      <p>From listing your harvest to getting paid, we built every tool a modern agribusiness needs.</p>
+    </div>
+    <div class="feature-grid">
+      <div class="card feature-card">
+        <div class="feature-icon"><i class="fa-solid fa-store"></i></div>
+        <h3>Direct Marketplace</h3>
+        <p>Sell directly to buyers without middlemen. Set your own prices and keep more of your profit.</p>
+      </div>
+      <div class="card feature-card">
+        <div class="feature-icon"><i class="fa-solid fa-robot"></i></div>
+        <h3>AI Farming Assistant</h3>
+        <p>Get instant answers on crop care, pest control, and best practices from our smart assistant.</p>
+      </div>
+      <div class="card feature-card">
+        <div class="feature-icon"><i class="fa-solid fa-chart-line"></i></div>
+        <h3>Live Market Prices</h3>
+        <p>Track real-time prices across major markets so you always know what your produce is worth.</p>
+      </div>
+      <div class="card feature-card">
+        <div class="feature-icon"><i class="fa-solid fa-cloud-sun-rain"></i></div>
+        <h3>Weather Forecasts</h3>
+        <p>Plan planting and harvesting around accurate, location-based weather updates.</p>
+      </div>
+      <div class="card feature-card">
+        <div class="feature-icon"><i class="fa-brands fa-whatsapp"></i></div>
+        <h3>WhatsApp Contact</h3>
+        <p>Message sellers or buyers instantly on WhatsApp — no phone number swapping required.</p>
+      </div>
+      <div class="card feature-card">
+        <div class="feature-icon"><i class="fa-solid fa-star"></i></div>
+        <h3>Reviews &amp; Trust</h3>
+        <p>Every seller and product is rated by real buyers, so you can trade with confidence.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CATEGORIES ===================== -->
+<section class="section" id="categories" style="background:var(--color-primary-light);">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">Browse</span>
+      <h2>Shop by category</h2>
+      <p>From fresh vegetables to farm equipment, find exactly what you need.</p>
+    </div>
+    <div class="category-scroll" id="categoryScroll"></div>
+  </div>
+</section>
+
+<!-- ===================== MARKET PRICES PREVIEW ===================== -->
+<section class="section" id="market-prices">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">Stay Informed</span>
+      <h2>Today's market prices</h2>
+      <p>Live indicative prices from major markets across Kenya.</p>
+    </div>
+    <div class="card panel">
+      <div class="table-wrap">
+        <table class="data-table" id="marketPricesTable">
+          <thead>
+            <tr><th>Crop</th><th>Market</th><th>Price</th><th>Trend</th><th>Updated</th></tr>
+          </thead>
+          <tbody id="marketPricesBody">
+            <tr><td colspan="5" class="text-center text-muted" style="padding:32px;">Loading prices…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== HOW IT WORKS ===================== -->
+<section class="section" style="background:var(--color-primary-light);">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">Get Started</span>
+      <h2>How MkulimaTech works</h2>
+      <p>Three simple steps to start buying or selling today.</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card"><div class="step-num">1</div><h3>Create your account</h3><p>Sign up as a farmer or buyer in under two minutes — it's free.</p></div>
+      <div class="step-card"><div class="step-num">2</div><h3>List or browse products</h3><p>Farmers upload produce with photos and prices; buyers search and filter easily.</p></div>
+      <div class="step-card"><div class="step-num">3</div><h3>Connect &amp; trade</h3><p>Chat on WhatsApp, agree on terms, and complete the transaction directly.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TESTIMONIALS ===================== -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">Testimonials</span>
+      <h2>Loved by farmers and buyers alike</h2>
+    </div>
+    <div class="testimonial-grid">
+      <div class="card testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p>"I sold my entire maize harvest within a week of listing it. No more relying on brokers who underpay."</p>
+        <div class="testimonial-author"><span class="avatar" style="background:var(--color-accent);">JM</span><div><strong>James Mwangi</strong><span>Maize Farmer, Nakuru</span></div></div>
+      </div>
+      <div class="card testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p>"As a restaurant owner, I now source vegetables directly from farmers. Fresher produce, better prices."</p>
+        <div class="testimonial-author"><span class="avatar" style="background:var(--color-info);">AK</span><div><strong>Amina Khalid</strong><span>Restaurant Owner, Mombasa</span></div></div>
+      </div>
+      <div class="card testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p>"The AI assistant helped me identify a pest problem early and saved my tomato crop. Incredible tool."</p>
+        <div class="testimonial-author"><span class="avatar" style="background:var(--color-primary);">SW</span><div><strong>Sarah Wanjiru</strong><span>Horticulture Farmer, Kiambu</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CTA ===================== -->
+<section class="section">
+  <div class="container">
+    <div class="cta-band">
+      <h2>Ready to grow your agribusiness?</h2>
+      <p>Join thousands of farmers and buyers already trading on MkulimaTech.</p>
+      <a href="register.html" class="btn btn-accent btn-lg"><i class="fa-solid fa-arrow-right"></i> Create your free account</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a href="index.html" class="brand">
+          <span class="brand-icon"><i class="fa-solid fa-seedling"></i></span>
+          MkulimaTech
+        </a>
+        <p>Kenya's trusted digital marketplace connecting farmers directly with buyers nationwide.</p>
+        <div class="social-icons mt-4">
+          <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="#"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div>
+        <h4>Platform</h4>
+        <div class="footer-links">
+          <a href="marketplace.html">Marketplace</a>
+          <a href="register.html">Sell Products</a>
+          <a href="index.html#market-prices">Market Prices</a>
+          <a href="dashboard.html">Dashboard</a>
+        </div>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <div class="footer-links">
+          <a href="index.html#about">About Us</a>
+          <a href="#">Careers</a>
+          <a href="#">Blog</a>
+          <a href="#">Contact</a>
+        </div>
+      </div>
+      <div>
+        <h4>Support</h4>
+        <div class="footer-links">
+          <a href="#">Help Center</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Safety Tips</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span class="current-year"></span> MkulimaTech. All rights reserved.</span>
+      <span>Made with 🌱 for Kenyan farmers</span>
+    </div>
+  </div>
+</footer>
+
+<div id="toast-container"></div>
+
+<div class="pwa-banner" id="pwa-banner">
+  <i class="fa-solid fa-mobile-screen-button"></i>
+  <div><strong>Install MkulimaTech</strong><p>Add to your home screen for quick access.</p></div>
+  <button class="btn btn-primary btn-sm" onclick="installPWA()">Install</button>
+  <button class="btn-ghost" onclick="dismissPWABanner()"><i class="fa-solid fa-xmark"></i></button>
+</div>
+
+<!-- Firebase SDKs -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-storage-compat.js"></script>
+
+<script src="js/firebase-config.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/app.js"></script>
+<script src="js/market-prices.js"></script>
+<script>
+  // Render category tiles on landing page
+  document.addEventListener("DOMContentLoaded", () => {
+    const wrap = document.getElementById("categoryScroll");
+    if (wrap) {
+      wrap.innerHTML = CATEGORIES.map(c => `
+        <a href="marketplace.html?category=${c.id}" class="category-tile">
+          <i class="fa-solid ${c.icon}"></i>
+          <span>${c.label}</span>
+        </a>
+      `).join("");
+    }
+  });
+</script>
+</body>
+</html>
